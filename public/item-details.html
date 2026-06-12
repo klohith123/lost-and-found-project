@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Item Details | Lost and Found Portal</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body data-page="details">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="/" class="logo">Lost &amp; Found Portal</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/" data-nav="home">Home</a></li>
+          <li><a href="/report-lost.html" data-nav="report-lost">Report Lost</a></li>
+          <li><a href="/report-found.html" data-nav="report-found">Report Found</a></li>
+          <li><a href="/#searchInput">Search</a></li>
+          <li><a href="/admin.html" data-nav="admin">Admin</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="container">
+      <h1 class="section-title">Item Details</h1>
+      <section class="details-grid" id="detailsRoot">
+        <div class="skeleton skeleton-card"></div>
+        <div class="skeleton skeleton-card"></div>
+      </section>
+
+      <h2 class="section-title">Similar Items</h2>
+      <section class="item-grid" id="similarGrid"></section>
+    </main>
+
+    <div class="toast-wrap" id="toastWrap"></div>
+    <script type="module" src="/js/details.js"></script>
+  </body>
+</html>

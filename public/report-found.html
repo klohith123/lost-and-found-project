@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Report Found Item | Lost and Found Portal</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body data-page="report-found">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="/" class="logo">Lost &amp; Found Portal</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/" data-nav="home">Home</a></li>
+          <li><a href="/report-lost.html" data-nav="report-lost">Report Lost</a></li>
+          <li><a href="/report-found.html" data-nav="report-found">Report Found</a></li>
+          <li><a href="/#searchInput">Search</a></li>
+          <li><a href="/admin.html" data-nav="admin">Admin</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="form-header">
+        <h1 class="section-title">Report FOUND Item</h1>
+        <p>Share details of found items so owners can search and claim them centrally.</p>
+      </section>
+
+      <form class="card form-layout" id="itemForm" data-mode="found" novalidate>
+        <div class="field">
+          <label for="title">Item Name</label>
+          <input id="title" name="title" required maxlength="100" />
+        </div>
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category" name="category" required></select>
+        </div>
+        <div class="field full">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" rows="4" required maxlength="1000"></textarea>
+        </div>
+        <div class="field">
+          <label for="eventDate">Date Found</label>
+          <input id="eventDate" name="eventDate" type="date" />
+        </div>
+        <div class="field">
+          <label for="location">Found Location</label>
+          <input id="location" name="location" required maxlength="150" />
+        </div>
+        <div class="field">
+          <label for="department">Department Where Submitted</label>
+          <select id="department" name="department" required></select>
+        </div>
+        <div class="field">
+          <label for="contactInfo">Contact Information</label>
+          <input
+            id="contactInfo"
+            name="contactInfo"
+            required
+            maxlength="200"
+            placeholder="Phone / Email / Office Details"
+          />
+        </div>
+        <div class="field full">
+          <label for="imageFile">Upload Image</label>
+          <input id="imageFile" name="imageFile" type="file" accept="image/*" />
+          <small class="muted">Upload if available to make matching more accurate.</small>
+          <div class="image-preview" id="imagePreview">
+            <img id="previewImg" alt="Uploaded item preview" loading="lazy" />
+          </div>
+        </div>
+        <div class="field full">
+          <button class="btn" id="submitBtn" type="submit">Submit Found Report</button>
+        </div>
+      </form>
+    </main>
+
+    <div class="toast-wrap" id="toastWrap"></div>
+    <script type="module" src="/js/form.js"></script>
+  </body>
+</html>

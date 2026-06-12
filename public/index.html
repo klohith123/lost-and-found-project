@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lost and Found Portal</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body data-page="home">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="/" class="logo">Lost &amp; Found Portal</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/" data-nav="home">Home</a></li>
+          <li><a href="/report-lost.html" data-nav="report-lost">Report Lost</a></li>
+          <li><a href="/report-found.html" data-nav="report-found">Report Found</a></li>
+          <li><a href="/#searchInput">Search</a></li>
+          <li><a href="/admin.html" data-nav="admin">Admin</a></li>
+          <li><a href="/login.html" data-nav="login">Login</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero fade-in">
+        <h1>Centralized Lost and Found for Every Department</h1>
+        <p>
+          Report and discover lost items across your entire university in one place. No more siloed
+          updates in department-only groups.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-outline" href="/report-lost.html">I Lost Something</a>
+          <a class="btn" href="/report-found.html">I Found Something</a>
+        </div>
+      </section>
+
+      <h2 class="section-title">Search and Filters</h2>
+      <section class="card filters">
+        <div class="field">
+          <label for="searchInput">Search</label>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search by title, description, or location"
+            autocomplete="off"
+          />
+        </div>
+        <div class="field">
+          <label for="categoryFilter">Category</label>
+          <select id="categoryFilter">
+            <option value="">All Categories</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="departmentFilter">Department</label>
+          <select id="departmentFilter">
+            <option value="">All Departments</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="statusFilter">Status</label>
+          <select id="statusFilter">
+            <option value="">All Status</option>
+            <option value="lost">Lost</option>
+            <option value="found">Found</option>
+            <option value="claimed">Claimed</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="dateFilter">Date Reported</label>
+          <input id="dateFilter" type="date" />
+        </div>
+        <div class="field">
+          <button class="btn" id="clearFiltersBtn" type="button">Clear Filters</button>
+        </div>
+      </section>
+
+      <h2 class="section-title">Recent Approved Posts</h2>
+      <section class="item-grid" id="itemGrid" aria-live="polite"></section>
+      <nav class="pagination" id="pagination"></nav>
+    </main>
+
+    <div class="toast-wrap" id="toastWrap"></div>
+    <footer class="container footer">Lost and Found Portal - University Community</footer>
+    <script src="/js/auth.js"></script>
+    <script type="module" src="/js/home.js"></script>
+  </body>
+</html>

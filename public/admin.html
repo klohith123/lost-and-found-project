@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel | Lost and Found Portal</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body data-page="admin">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="/" class="logo">Lost &amp; Found Portal</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="/" data-nav="home">Home</a></li>
+          <li><a href="/report-lost.html" data-nav="report-lost">Report Lost</a></li>
+          <li><a href="/report-found.html" data-nav="report-found">Report Found</a></li>
+          <li><a href="/#searchInput">Search</a></li>
+          <li><a href="/admin.html" data-nav="admin">Admin</a></li>
+          <li><a href="/login.html" data-nav="login">Login</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="container">
+      <h1 class="section-title">Admin Panel</h1>
+      <p class="muted">
+        Review submissions, approve/reject records, update status, or remove spam entries.
+      </p>
+      <section class="card filters">
+        <div class="field">
+          <label for="approvalFilter">Approval</label>
+          <select id="approvalFilter">
+            <option value="">All</option>
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="adminStatusFilter">Status</label>
+          <select id="adminStatusFilter">
+            <option value="">All</option>
+            <option value="lost">Lost</option>
+            <option value="found">Found</option>
+            <option value="claimed">Claimed</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="adminSearch">Search</label>
+          <input id="adminSearch" type="search" placeholder="Search title or location" />
+        </div>
+      </section>
+      <section class="admin-grid" id="adminGrid"></section>
+      <nav class="pagination" id="adminPagination"></nav>
+    </main>
+
+    <div class="toast-wrap" id="toastWrap"></div>
+    <script src="/js/auth.js"></script>
+    <script type="module" src="/js/admin.js"></script>
+  </body>
+</html>
